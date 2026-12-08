@@ -1,12 +1,13 @@
 # Klerr
 
-Сайт домена [klerr.dev](https://klerr.dev) — лендинг, тренажёр T-SQL-запросов и лаборатория Transformers.
+Сайт домена [klerr.dev](https://klerr.dev) — лендинг Magazin QA, тренажёр T-SQL-запросов и лаборатория Transformers.
 
 Собран на **Vue 3 + Vite**, деплоится через **GitHub Actions** на **GitHub Pages**.
 
 | Маршрут | Что открывает |
 |---|---|
-| `/` | Лендинг: логотип, кнопка SQL-Trainer, блок Roblox-игр |
+| `/` | Лендинг: кнопка Magazin QA и блок Roblox-игр |
+| `/qa-shop` | Магазин для урока про test case-ы: вход, каталог, корзина, заказ, спецификация и пример test case |
 | `/sql-trainer` | Тренажёр: редактор с подсветкой, Object Explorer, примеры к урокам 1–4, синтаксис SQL Server поверх SQLite |
 | `/transformers-lab` | Лаборатория к уроку 11 курса Data Science: интерпретатор мини-Python, демо-модели и настоящие модели в браузере |
 | `/sql-trainer.html` | Старый адрес — редиректится на `/sql-trainer` |
@@ -49,7 +50,7 @@ npm test               # примеры SQL-уроков через движок
 
 1. `scripts/prepare-public.mjs` — копирует движок **sql.js** (`sql-wasm.js` + `sql-wasm.wasm`) в `public/vendor/sql`, чтобы тренажёр работал **без CDN**, и копирует `CNAME` в `public/CNAME` (Pages читает домен из корня сайта, а публикуется `dist/`).
 2. `vite build` — собирает приложение в `dist/`.
-3. `scripts/postbuild.mjs` — кладёт `dist/index.html` в `dist/404.html` (SPA-фолбэк для чистых URL) и в `dist/sql-trainer/index.html`, `dist/transformers-lab/index.html` (чтобы эти адреса отдавались со статусом 200, а не через 404).
+3. `scripts/postbuild.mjs` — кладёт `dist/index.html` в `dist/404.html` (SPA-фолбэк для чистых URL) и в `dist/sql-trainer/index.html`, `dist/transformers-lab/index.html`, `dist/qa-shop/.../index.html` (чтобы эти адреса отдавались со статусом 200, а не через 404).
 
 ## Деплой
 
@@ -61,6 +62,12 @@ checkout → Node 22 → `npm ci` → `npm test` → `npm run build` → upload-
 `Settings` → `Pages` → `Build and deployment` → `Source` → **GitHub Actions**
 
 Пока этого не сделано, на klerr.dev отдаётся старая статичная версия, а workflow `dynamic/pages/pages-build-deployment` (legacy) может конфликтовать с новым. После переключения он перестанет срабатывать.
+
+## Magazin QA (`/qa-shop`)
+
+Практический магазин к уроку про test case-ы. Интерфейс на румынском: вход, каталог, карточка товара, корзина, оформление заказа и подтверждение. Рядом — страница «Specificație» (как магазин должен работать) и «Exemplu de test case» в формате урока: готовый пример, пустой шаблон, список статусов и редактор, который хранится в браузере (`localStorage`). Учебные учётки показаны на странице входа.
+
+SQL-тренажёр и лаборатория с лендинга не ссылаются, но открываются по прежним адресам `/sql-trainer` и `/transformers-lab`.
 
 ## Структура
 
@@ -77,10 +84,12 @@ src/
   engine/pylite/       интерпретатор мини-Python (лексер, парсер, вычислитель, встроенные функции)
   engine/ml/           модели лаборатории: демо (demo.js), каталог (catalog.js), мост к Transformers.js (real.js + real.worker.js)
   lab/examples.js      примеры к уроку 11 для меню «Примеры» лаборатории
-  views/               LandingView.vue, TrainerView.vue, LabView.vue
+  views/               LandingView.vue, TrainerView.vue, LabView.vue, QaShopView.vue
+  qa/                  каталог, сессия и текст примера test case для Magazin QA
+  components/qa/       экраны магазина: вход, товары, корзина, заказ, спецификация, редактор test case
   components/          SqlEditor (общий редактор), ObjectExplorer, LessonMenu, ResultsTable, SnippetBar, TrainerToolbar, ModelPanel, LabHelp, …
   composables/         useSplit.js: разделитель редактора и результатов
-  styles/              base.css, landing.css, trainer.css, lab.css
+  styles/              base.css, landing.css, trainer.css, lab.css, qa-shop.css
 scripts/               prepare-public, postbuild, test-lessons, test-lab
 ```
 

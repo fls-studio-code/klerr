@@ -37,25 +37,24 @@ const games = [
             <h1 class="wordmark" aria-label="klerr.dev">Klerr<span class="tld">.dev</span><span class="caret" aria-hidden="true"></span></h1>
           </div>
 
-          <p class="tagline">SQL <span>·</span> Training Studio</p>
+          <p class="tagline">QA <span>·</span> Testing Studio</p>
 
           <p class="lede">
-            Практикуй SQL-запросы в браузере: от первого <code>SELECT</code> до
-            <code>JOIN</code>, оконных функций и оптимизации запросов.
+            Exersează test case-urile într-un magazin online: autentificare,
+            produse, coș și comandă, după specificație.
           </p>
 
           <div class="cta-wrap">
-            <RouterLink class="cta" to="/sql-trainer">
+            <RouterLink class="cta" to="/qa-shop">
               <span class="cta-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2c4.418 0 8 1.343 8 3s-3.582 3-8 3-8-1.343-8-3 3.582-3 8-3Z" />
-                  <path d="M4 5v14c0 1.657 3.582 3 8 3s8-1.343 8-3V5" />
-                  <path d="M4 12c0 1.657 3.582 3 8 3s8-1.343 8-3" />
+                  <path d="M6.5 8h11l-.8 11.2a1.5 1.5 0 0 1-1.5 1.3H8.8a1.5 1.5 0 0 1-1.5-1.3L6.5 8Z" />
+                  <path d="M9 8V7a3 3 0 0 1 6 0v1" />
                 </svg>
               </span>
               <span class="cta-text">
-                <span class="cta-title">SQL-Trainer</span>
-                <span class="cta-sub">начать тренировку</span>
+                <span class="cta-title">Magazin QA</span>
+                <span class="cta-sub">deschide magazinul</span>
               </span>
               <span class="cta-arrow" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -64,117 +63,61 @@ const games = [
                 </svg>
               </span>
             </RouterLink>
-            <span class="path">→ <b>/sql-trainer</b></span>
-
-            <RouterLink class="cta cta--ghost" to="/transformers-lab">
-              <span class="cta-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1" />
-                  <circle cx="12" cy="12" r="3.2" />
-                </svg>
-              </span>
-              <span class="cta-text">
-                <span class="cta-title">Transformers Lab</span>
-                <span class="cta-sub">запустить модель в браузере</span>
-              </span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5 12h14" />
-                  <path d="m12 5 7 7-7 7" />
-                </svg>
-              </span>
-            </RouterLink>
-
-            <a class="cta cta--ghost" href="https://learn.microsoft.com/en-us/sql/samples/adventureworks-install-configure?view=sql-server-ver17&amp;tabs=ssms" target="_blank" rel="noopener noreferrer">
-              <span class="cta-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H11v16H6.5A2.5 2.5 0 0 0 4 21.5v-16Z" />
-                  <path d="M20 5.5A2.5 2.5 0 0 0 17.5 3H13v16h4.5a2.5 2.5 0 0 1 2.5 2.5v-16Z" />
-                </svg>
-              </span>
-              <span class="cta-text">
-                <span class="cta-title">AdventureWorks</span>
-                <span class="cta-sub">установить базу данных</span>
-              </span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14 21 3" />
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                </svg>
-              </span>
-            </a>
-
-            <a class="cta cta--ghost" href="https://github.com/fls-studio-code/java-projects-example" target="_blank" rel="noopener noreferrer">
-              <span class="cta-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M8 6 3 12l5 6" />
-                  <path d="m16 6 5 6-5 6" />
-                </svg>
-              </span>
-              <span class="cta-text">
-                <span class="cta-title">Java Projects</span>
-                <span class="cta-sub">открыть репозиторий</span>
-              </span>
-              <span class="cta-arrow" aria-hidden="true">
-                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M15 3h6v6" />
-                  <path d="M10 14 21 3" />
-                  <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
-                </svg>
-              </span>
-            </a>
           </div>
         </section>
 
         <aside class="panel" aria-hidden="true">
           <div class="panel-bar">
             <span class="dot"></span><span class="dot"></span><span class="dot"></span>
-            <span class="panel-file">lesson.sql</span>
+            <span class="panel-file">tc-01.txt</span>
           </div>
 
-          <pre class="code"><code><span class="k">SELECT</span> <span class="c">level</span>, <span class="c">title</span>, <span class="c">xp</span>
-  <span class="k">FROM</span> <span class="t">lessons</span>
- <span class="k">WHERE</span> <span class="c">track</span> = <span class="s">'sql'</span>
-<span class="k">ORDER BY</span> <span class="c">level</span> <span class="k">ASC</span><span class="p">;</span></code></pre>
+          <pre class="code"><code><span class="k">ID</span>          <span class="c">TC-01</span>
+<span class="k">Titlu</span>       <span class="s">Login reușit</span>
+<span class="k">Prioritate</span>  <span class="c">1</span>
+<span class="k">Pas 1</span>       <span class="c">Deschide /qa-shop</span>
+<span class="k">Pas 4</span>       <span class="c">Apasă „Intră în magazin”</span>
+<span class="k">Așteptat</span>    <span class="c">Lista de produse</span>
+<span class="k">Status</span>      <span class="t">Passed</span><span class="p">;</span></code></pre>
 
           <ul class="feats">
             <li class="feat">
               <span class="feat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="m16 18 6-6-6-6" />
-                  <path d="m8 6-6 6 6 6" />
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z" />
+                  <path d="M14 2v6h6" />
+                  <path d="M8 13h8M8 17h5" />
                 </svg>
               </span>
               <span class="feat-text">
-                <span class="feat-name">Синтаксис SQL Server</span>
-                <span class="feat-desc">ключи, типы, ошибки как в SSMS</span>
+                <span class="feat-name">Specificație</span>
+                <span class="feat-desc">regulile pentru rezultatul așteptat</span>
               </span>
             </li>
             <li class="feat">
               <span class="feat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 2c4.418 0 8 1.343 8 3s-3.582 3-8 3-8-1.343-8-3 3.582-3 8-3Z" />
-                  <path d="M4 5v14c0 1.657 3.582 3 8 3s8-1.343 8-3V5" />
-                  <path d="M4 12c0 1.657 3.582 3 8 3s8-1.343 8-3" />
+                  <path d="M9 11l2 2 4-4" />
+                  <rect x="4" y="3" width="16" height="18" rx="2" />
                 </svg>
               </span>
               <span class="feat-text">
-                <span class="feat-name">Object Explorer</span>
-                <span class="feat-desc">базы, таблицы и колонки</span>
+                <span class="feat-name">Exemplu de test case</span>
+                <span class="feat-desc">pași, status și șablon gol</span>
               </span>
             </li>
             <li class="feat">
               <span class="feat-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11Z" />
-                  <line x1="6" x2="6.01" y1="16" y2="16" />
-                  <line x1="10" x2="10.01" y1="16" y2="16" />
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <circle cx="9" cy="7" r="3" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                 </svg>
               </span>
               <span class="feat-text">
-                <span class="feat-name">Данные остаются в браузере</span>
-                <span class="feat-desc">локальное хранилище устройства</span>
+                <span class="feat-name">Două conturi</span>
+                <span class="feat-desc">standard_user și buggy_user</span>
               </span>
             </li>
           </ul>
@@ -200,7 +143,7 @@ const games = [
 
       <footer class="foot">
         <span>klerr.dev</span>
-        <span>SQL Trainer</span>
+        <span>Magazin QA</span>
       </footer>
     </main>
   </div>
