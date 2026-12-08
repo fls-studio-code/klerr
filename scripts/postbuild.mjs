@@ -4,9 +4,9 @@
  * 1) Копируем собранный index.html в 404.html — тогда SPA-роутер загружается
  *    по любому адресу и сам решает, какую страницу показать.
  * 2) Дополнительно кладём index.html в dist/<маршрут>/index.html — тогда
- *    адреса /sql-trainer и /transformers-lab отдаются как настоящие файлы
- *    со статусом 200, а не через 404. Пути в ассетах абсолютные (/assets/...), поэтому
- *    копия работает из подкаталога без правок.
+ *    адреса /sql-trainer, /transformers-lab и страницы /qa-shop отдаются как
+ *    настоящие файлы со статусом 200, а не через 404. Пути в ассетах абсолютные
+ *    (/assets/...), поэтому копия работает из подкаталога без правок.
  */
 import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
 import { join } from 'node:path'
@@ -23,7 +23,23 @@ if (!existsSync(index)) {
 copyFileSync(index, notFound)
 console.log('[postbuild] dist/404.html создан (SPA-фолбэк для чистых URL)')
 
-for (const route of ['sql-trainer', 'transformers-lab']) {
+for (const route of [
+  'sql-trainer',
+  'transformers-lab',
+  'qa-shop',
+  'qa-shop/produse',
+  'qa-shop/cos',
+  'qa-shop/comanda',
+  'qa-shop/confirmare',
+  'qa-shop/specificatie',
+  'qa-shop/test-case',
+  'qa-shop/produs/caiet',
+  'qa-shop/produs/pix',
+  'qa-shop/produs/rucsac',
+  'qa-shop/produs/stickere',
+  'qa-shop/produs/casti',
+  'qa-shop/produs/sticla',
+]) {
   const dir = join(dist, route)
   mkdirSync(dir, { recursive: true })
   copyFileSync(index, join(dir, 'index.html'))
