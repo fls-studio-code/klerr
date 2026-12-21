@@ -3,8 +3,6 @@ import '../styles/landing.css'
 import KlerrMark from '../components/KlerrMark.vue'
 import GameCard from '../components/GameCard.vue'
 
-const localQaUrl = import.meta.env.DEV ? 'http://127.0.0.1:8787/' : ''
-
 const games = [
   {
     name: 'Fishing Kitty',
@@ -47,15 +45,6 @@ const games = [
           </p>
 
           <div class="cta-wrap">
-            <a v-if="localQaUrl" class="cta cta--ghost" :href="localQaUrl">
-              <span class="cta-icon" aria-hidden="true">QA</span>
-              <span class="cta-text">
-                <span class="cta-title">QA Lab</span>
-                <span class="cta-sub">учебный баг-трекер</span>
-              </span>
-              <span class="cta-arrow" aria-hidden="true">↗</span>
-            </a>
-
             <RouterLink class="cta" to="/qa-shop">
               <span class="cta-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
@@ -74,6 +63,24 @@ const games = [
                 </svg>
               </span>
             </RouterLink>
+
+            <a class="cta" href="/qa-lab/">
+              <span class="cta-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="5" y="4" width="14" height="16" rx="2" />
+                  <path d="M9 9h6M9 13h6M9 17h4" />
+                </svg>
+              </span>
+              <span class="cta-text">
+                <span class="cta-title">QA Lab</span>
+                <span class="cta-sub">Raportează și urmărește bug-uri</span>
+              </span>
+              <span class="cta-arrow" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14m-7-7 7 7-7 7" />
+                </svg>
+              </span>
+            </a>
           </div>
         </section>
 
