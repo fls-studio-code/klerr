@@ -3,6 +3,8 @@ import '../styles/landing.css'
 import KlerrMark from '../components/KlerrMark.vue'
 import GameCard from '../components/GameCard.vue'
 
+const localQaUrl = import.meta.env.DEV ? 'http://127.0.0.1:8787/' : ''
+
 const games = [
   {
     name: 'Fishing Kitty',
@@ -45,6 +47,15 @@ const games = [
           </p>
 
           <div class="cta-wrap">
+            <a v-if="localQaUrl" class="cta cta--ghost" :href="localQaUrl">
+              <span class="cta-icon" aria-hidden="true">QA</span>
+              <span class="cta-text">
+                <span class="cta-title">QA Lab</span>
+                <span class="cta-sub">учебный баг-трекер</span>
+              </span>
+              <span class="cta-arrow" aria-hidden="true">↗</span>
+            </a>
+
             <RouterLink class="cta" to="/qa-shop">
               <span class="cta-icon" aria-hidden="true">
                 <svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
