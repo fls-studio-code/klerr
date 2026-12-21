@@ -30,7 +30,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get("Host") != f"127.0.0.1:{self.server.server_port}": return self.reply(403,{"error":"Doar local."})
         p=urlsplit(self.path).path
         if p=='/':
-            raw=(ROOT/'index.html').read_bytes()
+            raw=(ROOT.parent/'public'/'qa-lab'/'index.html').read_bytes()
             self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8'); self.send_header('Content-Length',str(len(raw)))
             self.send_header('Content-Security-Policy',"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
             self.send_header('X-Content-Type-Options','nosniff'); self.end_headers(); self.wfile.write(raw); return

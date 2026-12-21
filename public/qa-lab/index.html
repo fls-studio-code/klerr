@@ -2,9 +2,9 @@
 <style>
 :root{color-scheme:dark;font:16px system-ui;--panel:#151e30;--line:#2d3a55;--ink:#edf2fc;--muted:#a9b8d0;--lime:#a7f49d}*{box-sizing:border-box}body{margin:0;background:#0d1320;color:var(--ink)}main{width:min(1160px,94vw);margin:auto;padding:32px 0 60px}header{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:27px}small,.muted{color:var(--muted)}h1{font-size:clamp(38px,7vw,62px);line-height:1;margin:6px 0 10px;letter-spacing:-.052em}.mono{font:700 .8rem monospace;color:var(--lime);letter-spacing:.12em}button,input,select,textarea{font:inherit}button{border:0;border-radius:9px;padding:10px 14px;background:var(--lime);color:#132117;font-weight:750;cursor:pointer}button.secondary{color:var(--ink);background:#232f46}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid #bbffa9;outline-offset:3px}button:disabled{opacity:.6;cursor:wait}.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.col{background:#101828;border:1px solid var(--line);min-height:142px;border-radius:14px;padding:13px}.col h2{margin:0 0 14px;font-size:17px;display:flex;justify-content:space-between}.card{display:block;width:100%;text-align:left;background:var(--panel);color:var(--ink);border:1px solid var(--line);padding:12px;margin:0 0 9px;overflow-wrap:anywhere}.card span{display:block;margin-bottom:6px}.card strong{display:block;margin:0 0 8px}.card:hover{border-color:var(--lime)}details{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px;margin:0 0 17px}summary{cursor:pointer;color:var(--lime)}a{color:var(--lime)}dialog{width:min(650px,94vw);max-height:90vh;background:#121c2e;color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:22px}dialog::backdrop{background:#050914cc}label{display:block;margin:10px 0;color:var(--muted)}input,textarea,select{display:block;width:100%;padding:8px;background:#0d1423;color:var(--ink);border:1px solid var(--line);border-radius:7px;margin-top:4px}textarea{min-height:65px;resize:vertical}#locale{display:flex;gap:6px;margin-bottom:9px;justify-content:end}#locale button[aria-pressed="false"]{background:#232f46;color:var(--ink)}.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.err{color:#ffbdba;min-height:1.3em}.textblock{white-space:pre-wrap;overflow-wrap:anywhere}.shot{max-width:100%;max-height:330px}#live{min-height:1.3em}@media(max-width:780px){.board{grid-template-columns:1fr 1fr}}@media(max-width:460px){.board{grid-template-columns:1fr}}
 </style>
-<main><header><div><span class="mono">KLERR / PRACTICĂ QA</span><h1>QA Lab</h1><div class="muted">Un bug bun se poate reproduce. Raportează-l, apoi urmărește-l pe tablă.</div></div><div><div id="locale" aria-label="Limba / Язык"><button type="button" data-lang="ro">RO</button><button type="button" data-lang="ru">RU</button></div><button id="new">+ Raportează un bug</button></div></header>
+<main><p id="back" hidden><a href="/">← Klerr</a></p><header><div><span class="mono">KLERR / PRACTICĂ QA</span><h1>QA Lab</h1><div class="muted">Un bug bun se poate reproduce. Raportează-l, apoi urmărește-l pe tablă.</div></div><div><div id="locale" aria-label="Limba / Язык"><button type="button" data-lang="ro">RO</button><button type="button" data-lang="ru">RU</button></div><button id="new">+ Raportează un bug</button></div></header>
 <details><summary>Exercițiu: 5 situații de testat în SauceDemo</summary><ol><li>Autentificare și mesaje de eroare.</li><li>Imagini și detalii ale produselor.</li><li>Sortarea inventarului.</li><li>Adăugarea și eliminarea din coș.</li><li>Validarea formularului de checkout.</li></ol><p>Testează cu utilizatorul <code>problem_user</code>. Raportează doar abaterile confirmate. <a href="https://www.saucedemo.com/" target="_blank" rel="noopener noreferrer">Deschide SauceDemo ↗</a></p></details>
-<p class="muted" id="live" role="status"></p><section class="board" id="board" aria-label="Tabla de bug-uri"></section></main>
+<p class="muted" id="storageNote"></p><p class="muted" id="live" role="status"></p><section class="board" id="board" aria-label="Tabla de bug-uri"></section></main>
 <dialog id="create"><h2>Raportează un bug</h2><form id="createForm"><label>Titlu <input name="title" required maxlength="150" placeholder="[Coș] Produsul nu poate fi eliminat"></label><label>Zonă / mediu <input name="area" required maxlength="150" placeholder="Coș · Chrome · macOS"></label><label>Pași de reproducere <textarea name="steps" required maxlength="2500" placeholder="1. Deschide…"></textarea></label><label>Rezultat așteptat <textarea name="expected" required maxlength="2500"></textarea></label><label>Rezultat actual <textarea name="actual" required maxlength="2500"></textarea></label><label>Prioritate <select name="priority"><option value="Mică">Mică</option><option selected value="Medie">Medie</option><option value="Mare">Mare</option></select></label><label>Captură opțională (PNG / JPG, maximum 1 MB)<input id="shot" type="file" accept="image/png,image/jpeg"></label><div class="row"><button>Salvează</button><button type="button" class="secondary close">Anulează</button></div><p class="err" role="alert"></p></form></dialog>
 <dialog id="detail"><h2 id="dt"></h2><section id="content"></section><form id="edit"><label>Status <select name="status"></select></label><label>Responsabil <select name="assignee"></select></label><div class="row"><button>Salvează modificările</button><button type="button" class="secondary close">Închide</button></div><p class="err" role="alert"></p></form></dialog>
 <script>
@@ -21,13 +21,36 @@ for(const b of document.querySelectorAll('[data-lang]'))b.setAttribute('aria-pre
 const $=id=>document.getElementById(id), states=['Deschis','În lucru','De verificat','Închis'];
 let data,current;
 function node(tag,txt,cl){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cl)n.className=cl;return n}
-async function api(path,body){const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);const v=await r.json();if(!r.ok)throw Error(v.error||'A apărut o eroare.');return v}
+const browserOnly=location.pathname==='/qa-lab/'||location.pathname==='/qa-lab'||location.pathname==='/qa-lab/index.html';
+const storageKey='klerr.qaLab.board.v1';
+const sample={id:1,title:'Exemplu: mesajul de eroare lipsește',area:'Autentificare',steps:'1. Deschide pagina de autentificare.\n2. Introdu o parolă greșită.\n3. Apasă Login.',expected:'Apare un mesaj despre datele incorecte.',actual:'Pagina nu afișează niciun mesaj.',priority:'Medie',status:'Deschis',reporter:'elev1',assignee:'elev2',screenshot:''};
+function localApi(path,body){
+ const users={elev1:'Elev 1',elev2:'Elev 2'};
+ const raw=localStorage.getItem(storageKey);
+ const tickets=raw?JSON.parse(raw):[{...sample}];
+ function save(){try{localStorage.setItem(storageKey,JSON.stringify(tickets))}catch{throw Error(lang==='ru'?'Нет места в браузере. Попробуй уменьшить скриншот.':'Spațiu insuficient în browser. Încearcă o captură mai mică.')}}
+ if(path==='/api/board'&&!body)return {users,tickets};
+ if(path==='/api/tickets'&&body){
+  const id=tickets.reduce((max,row)=>Math.max(max,row.id),0)+1;
+  tickets.unshift({id,title:body.title,area:body.area,steps:body.steps,expected:body.expected,actual:body.actual,priority:body.priority,status:states[0],reporter:'demo',assignee:'',screenshot:body.screenshot||''});save();return {id};
+ }
+ const m=path.match(/^\/api\/tickets\/(\d+)$/);
+ const ticket=m&&tickets.find(t=>t.id===Number(m[1]));
+ if(ticket&&body&&states.includes(body.status)&&(body.assignee===''||Object.hasOwn(users,body.assignee))){
+  ticket.status=body.status;ticket.assignee=body.assignee;save();return {ok:true};
+ }
+ throw Error('Nu există.');
+}
+async function api(path,body){if(browserOnly)return localApi(path,body);const r=await fetch(path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:undefined);const v=await r.json();if(!r.ok)throw Error(v.error||'A apărut o eroare.');return v}
 async function load(){
- try{data=await api('/api/board');const board=$('board');board.replaceChildren();
+ try{
+ $('back').hidden=!browserOnly;
+ $('storageNote').textContent=browserOnly?(lang==='ru'?'Учебная доска сохраняется только в этом браузере и не видна другим ученикам.':'Tabla se salvează doar în acest browser. Ceilalți elevi nu o pot vedea.') : '';
+ data=await api('/api/board');const board=$('board');board.replaceChildren();
  for(const st of states){const col=node('section',undefined,'col'), cards=data.tickets.filter(t=>t.status===st),h=node('h2',tr(st));h.append(node('small',cards.length));col.append(h);
  if(!cards.length)col.append(node('small',tr('Niciun bug.')));
  for(const t of cards){const b=node('button',undefined,'card');b.type='button';b.append(node('span','QA-'+t.id+' · '+tr(t.priority),'mono'),node('strong',t.title),node('small',tr(data.users[t.assignee]||'Neatribuit')));b.onclick=()=>details(t);col.append(b);}board.append(col);}
- $('live').textContent=data.tickets.length+(lang==='ru'?' · тикеты хранятся на этом Маке':' · tichete salvate local');
+ $('live').textContent=data.tickets.length+(lang==='ru'?' · тикеты':' · tichete');
  }catch(e){$('live').textContent=tr(e.message)}
 }
 function details(t){current=t.id;$('dt').textContent='QA-'+t.id+' · '+t.title;const c=$('content');c.replaceChildren();
